@@ -1,0 +1,90 @@
+# 正式方法以 V5 為準。待確認值不供正式實證使用。
+research:
+  start: '2020-01-01'
+  end: '2026-11-30'
+  raw_start_candidate: '2019-12-01'
+  paper_cutoff: '2025-09-06'
+  currency: TWD
+  timezone: Asia/Taipei
+  valuation_time: '13:30'
+  bitcoin_price_rule: last_trade_before_valuation
+  bitcoin_max_staleness_seconds: 300
+  forex_rule: latest_published_before_valuation
+  weekly_mark: last_0050_trading_day
+  no_trade_week: carry_last_common_valuation
+  weeks_per_year: 52
+  rolling_weeks: 52
+portfolio:
+  initial_twd: 1000000
+  rebalance: next_0050_trading_day_after_month_end_signal
+  dividend_reinvestment: true
+  shorting: false
+  leverage: false
+  external_cash_flows: false
+  fractional_positions: true
+  cost_solver_tolerance_twd: 0.01
+  weights:
+    A: {stock: 1.0, btc: 0.0}
+    B: {stock: 0.969, btc: 0.031}
+    C: {stock: 0.945, btc: 0.055}
+    D: {stock: 0.9, btc: 0.1}
+  primary_comparisons: [B, C]
+  sensitivity_btc_weights: [0, 0.01, 0.02, 0.03, 0.031, 0.04, 0.05, 0.055, 0.06, 0.07, 0.08, 0.09, 0.10]
+  subperiods:
+    P1: ['2020-01-01', '2021-12-31']
+    P2: ['2022-01-01', '2022-12-31']
+    P3: ['2023-01-01', '2026-11-30']
+  entry_policy: baseline_cost_in_first_week
+  costs: &approved_backtest_costs
+    stock_commission: 0.001425
+    stock_sell_tax: 0.001
+    btc_commission: 0.001
+    btc_one_way_spread: 0.001
+    fx_cost: 0
+  costs_candidate: *approved_backtest_costs
+statistics:
+  seed: 42
+  bootstrap: stationary
+  replications: 10000
+  main_block_weeks: 8
+  studentizer: bartlett_hac
+  hac_lags: 8
+  sensitivity_block_weeks: [4, 12]
+  confidence: 0.95
+  alpha: 0.05
+  primary_alternative: two_sided
+  holm_families: {H2: [B, C], H3: [B, C]}
+  stress_tail: 0.10
+  stress_benchmark: truncated_bivariate_normal
+  h1_ci_metrics: [diversification_gap, unconstrained_minimum_variance_weight]
+  circular_block_sensitivity: true
+  power_approximate_sample_weeks: 360
+pending:
+  - raw_start
+  - primary_data_coverage_and_access
+  - fx_publication_timestamp
+  - stress_ties_and_quantile_rule
+  - power_dgp_and_effect_sizes
+
+# 擷取視窗只界定查詢範圍，較早價格的採用需另行驗收。
+download:
+  timeout_seconds: 12
+  attempts: 2
+  delay_seconds: 0.2
+  consecutive_failure_limit: 3
+  lookback_minutes: 15
+  probe_range: ['2025-06-01', '2025-06-30']
+  probe_valuation_dates: 5
+  crypto_workers: 3
+
+# 品質檢查的標記門檻，不用於刪除或補值。
+data_quality:
+  split_suspension_start: '2025-06-11'
+  adjustment_return_tolerance: 0.005
+  return_review_threshold: 0.20
+
+# 研究者確認採週初前已生效的臺銀一年期固定定存利率。
+preprocessing:
+  risk_free_variant: fixed
+  risk_free_timing: last_effective_before_week_start
+  include_partial_weeks: true

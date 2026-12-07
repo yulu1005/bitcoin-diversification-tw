@@ -1,0 +1,50 @@
+sources:
+  stock:
+    symbol: '0050'
+    url: https://www.twse.com.tw/zh/ETFortune-institute/etfInfo/0050
+    adjusted_method: twse_ex_date_reinvested
+    adjusted_candidate: https://finmind.github.io/tutor/TaiwanMarket/Technical/
+    api: https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY
+    dividend_api: https://www.twse.com.tw/en/ETFortune-institute/dividendList
+    adjusted_api: https://api.finmindtrade.com/api/v4/data
+    adjusted_dataset: TaiwanStockPriceAdj
+    alternate_symbol: 0050.TW
+    split:
+      resumption: '2025-06-18'
+      new_units: 4
+      document_url: https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d696b406fc0196ce27c2e90063.pdf
+    status: candidate
+  btc_usd:
+    symbol: BTC-USD
+    url: https://api.kraken.com/0/public/Trades
+    kraken:
+      api: https://api.kraken.com/0/public/Trades
+      pair: XBTUSD
+      lookback_seconds: 120
+      extended_lookback_seconds: 900
+      max_pages: 12
+      page_size: 1000
+      request_interval_seconds: 1.05
+    status: approved
+  forex:
+    symbol: USD/TWD
+    url: https://www.cbc.gov.tw/tw/lp-2151-1.html
+    latest_url: https://www.cbc.gov.tw/tw/lp-645-1-{page}-60.html
+    latest_page_limit: 8
+    publication_reference: https://www.cbc.gov.tw/tw/lp-645-1-26-60.html
+    status: candidate
+  risk_free:
+    symbol: BOT-1Y-TWD
+    url: https://cpx.cbc.gov.tw/BIRWEB/Range/RangeSelect
+    cbc_api: https://cpx.cbc.gov.tw/BIRWEB/Data/GetJsonFromArray
+    cbc_referer: https://cpx.cbc.gov.tw/BIRWEB/Data/DataMain
+    history_start: '2010/01/01'
+    status: candidate
+  btc_twd:
+    symbol: BTC/TWD
+    url: https://campaign.maicoin.com/en/api-document
+    api: https://max-api.maicoin.com/api/v2/k
+    market: btctwd
+    granularity_seconds: 60
+    alternate: BitoPro
+    status: candidate

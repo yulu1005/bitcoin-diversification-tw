@@ -1,0 +1,2 @@
+formats = "notebooks//ipynb,scripts//py:percent"
+notebook_metadata_filter = "kernelspec"
