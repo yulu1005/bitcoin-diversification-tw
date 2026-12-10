@@ -1,1 +1,0 @@
-{"url": "https://api.kraken.com/0/public/Trades?count=1000&pair=XBTUSD&since=1625030879999999999", "status": "ok", "retrieved_at": "2026-12-04T10:11:51.507881+00:00", "sha256": "1ae005dbf13809bfccbff4c24668cd3bf053f646d649175aef896797689be805", "error": ""}
