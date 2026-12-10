@@ -3,7 +3,7 @@
 #
 # 整合 E1–E6、RQ1–RQ3 與 H1–H3。正式輸入分別保留雜湊。
 # 報酬、波動與最大回撤用百分比顯示。相對基準的波動差以百分點表示。
-# 圖表與正式表格由相同數值繪製，E6 和獨立檢定力的待辦狀態明列。
+# 圖表與正式表格由相同數值繪製，依 V10 補充輸出更新實驗狀態。
 
 # %%
 import hashlib
@@ -55,7 +55,70 @@ grid = read("robustness/weight_sensitivity.csv")
 rebalance = read("robustness/rebalancing_comparison.csv")
 costs = read("robustness/cost_sensitivity.csv")
 e6 = read("robustness/data_source_comparison.csv").iloc[0]
-power = read("statistics/power_analysis.csv").iloc[0]
+supplement = "v10_supplement"
+manifest = source / supplement / "input_sha256.json"
+supplement_completed = manifest.is_file()
+e6_status = e6.status
+e6_scope = "本地市場估值分鐘覆蓋"
+e6_evidence = "robustness/data_source_comparison.csv"
+power_scope = "模擬設計待確認"
+power_evidence = "statistics/power_analysis.csv"
+power_status = read(power_evidence).iloc[0].status
+e6_note = (f"E6 覆蓋 {int(e6.valuation_dates)} 日，其中 {int(e6.cutoff_minute_positive_volume)} 日在估值分鐘有正成交量。"
+           "配對價格溢價待補。")
+power_note = "獨立檢定力模擬仍待執行。"
+settings_note = "08c 設定選擇穩健性待執行。"
+if supplement_completed:
+    used[f"{supplement}/input_sha256.json"] = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    for filename, digest in json.loads(manifest.read_text(encoding="utf-8")).items():
+        if hashlib.sha256((root / filename).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"V10 補充分析輸入已變更，請重跑補充分析：{filename}")
+    e6_evidence = f"{supplement}/local_premium_summary.csv"
+    premium = read(e6_evidence).iloc[0]
+    e6_status = premium.status
+    e6_scope = "MAX 估值前一分鐘收盤價與 Kraken 換算價溢價"
+    e6_note = (f"E6 在 {int(premium.valuation_dates)} 日中配對 {int(premium.paired_dates)} 日"
+               f"（{premium.paired_fraction:.1%}），MAX 價格溢價中位數為 {premium['median']:.3%}，"
+               f"第 5 至 95 百分位為 {premium.p05:.3%} 至 {premium.p95:.3%}。")
+    power_evidence = f"{supplement}/power_analysis.csv"
+    power = read(power_evidence)
+    observed = power.query("model == 'empirical_stationary' and scenario == 'observed_effect'")
+    observed = observed.loc[observed.weeks.eq(observed.weeks.min())].set_index("strategy")
+    power_status = observed.status.iloc[0]
+    power_scope = "H2 週固定權重檢定力模擬"
+    power_note = (f"在正式樣本長度與估計的波動降幅下，H2 模擬檢定力為 "
+                  f"B {observed.loc['B', 'power']:.1%}、C {observed.loc['C', 'power']:.1%}。"
+                  "模擬採週固定權重、零成本及 499 次內層重抽樣。")
+    grid_power = power.query("model == 'empirical_stationary' and scenario == 'effect_grid'")
+    length_power = power.query("model == 'empirical_stationary' and scenario == 'observed_effect'")
+    targets = []
+    for strategy in observed.index:
+        points = grid_power.loc[grid_power.strategy.eq(strategy)].sort_values("target_decline_pp")
+        crossings = points.power.ge(.8).to_numpy().nonzero()[0]
+        decline_text = "本次權重效果網格未達 80%"
+        if len(crossings):
+            index = crossings[0]
+            upper = points.iloc[index]
+            threshold = upper.target_decline_pp
+            if index:
+                lower = points.iloc[index - 1]
+                threshold = lower.target_decline_pp + (
+                    (0.8 - lower.power) / (upper.power - lower.power)
+                    * (upper.target_decline_pp - lower.target_decline_pp)
+                )
+            decline_text = f"80% 檢定力的波動降幅約 {threshold:.2f} 個百分點（網格內插）"
+        lengths = length_power.loc[length_power.strategy.eq(strategy) & length_power.power.ge(.8), "weeks"]
+        length_text = (f"達 80% 的最短測試長度為 {int(lengths.min()):,} 週" if len(lengths)
+                       else "測試長度內未達 80%")
+        targets.append(f"{strategy} 組{decline_text}，維持樣本估計效果時{length_text}")
+    power_note += " " + "。".join(targets) + "。"
+    h1_settings = read(f"{supplement}/settings_h1.csv").query("metric == 'threshold_minus_pearson'")
+    inference_settings = read(f"{supplement}/settings_inference.csv")
+    supported = h1_settings.ci_low.gt(0).sum()
+    significant = inference_settings.holm_p.lt(settings["statistics"]["alpha"]).sum()
+    settings_note = (f"08c 共 {len(h1_settings)} 種情境（含主設定），其中 {supported} 種支持 H1。"
+                     f"H2、H3 共 {significant} 項達顯著水準，"
+                     f"Holm p 介於 {inference_settings.holm_p.min():.3f} 至 {inference_settings.holm_p.max():.3f}。")
 drawdown = read("performance/drawdown_series.csv")
 rolling = read("asset_analysis/rolling_correlation.csv")
 final = performance.merge(risk, on=["strategy", "btc_weight"], validate="one_to_one")
@@ -82,8 +145,10 @@ experiments = pd.DataFrame([
     ("E3", "正式完成", "配置權重敏感度", "robustness/weight_sensitivity.csv"),
     ("E4", "正式完成", "市場子期間與論文截止日前後", "robustness/subperiod_performance.csv;robustness/paper_cutoff_comparison.csv"),
     ("E5", "正式完成", "再平衡與交易成本對照", "robustness/rebalancing_comparison.csv;robustness/cost_sensitivity.csv"),
-    ("E6", e6.status, "本地市場同時點覆蓋", "robustness/data_source_comparison.csv"),
-    ("檢定力", power.status, "模擬設計待確認", "statistics/power_analysis.csv"),
+    ("E6", e6_status, e6_scope, e6_evidence),
+    ("檢定力", power_status, power_scope, power_evidence),
+    ("08c", "正式完成" if supplement_completed else "待執行", "HAC、利率與不完整週敏感度",
+     f"{supplement}/settings_inference.csv" if supplement_completed else ""),
 ], columns=["experiment", "status", "scope", "evidence"])
 
 h1_finding = "H1 門檻差的 95% 區間為正" if h1.ci_low > 0 else "H1 門檻差區間未能支持分散條件"
@@ -98,7 +163,7 @@ p1_relation = "高於" if p1.pearson > p1.correlation_threshold else "等於或�
 questions = pd.DataFrame([
     ("RQ1", "0050 與 BTC 的分散條件", "E1", f"{h1_finding}；P1 相關{p1_relation}門檻"),
     ("RQ2", "低權重配置的回測績效", "E2", f"{description}；{p_summary}"),
-    ("RQ3", "結果對設定與期間是否敏感", "E3–E6", "分期與再平衡方式會改變觀察結果；本地市場績效比較待補"),
+    ("RQ3", "結果對設定與期間是否敏感", "E3–E6", "分期與再平衡方式會改變觀察結果。E6 提供本地價格覆蓋與配對溢價。"),
 ], columns=["question", "scope", "experiment", "finding"])
 
 literature = pd.DataFrame([
@@ -229,8 +294,10 @@ H2 與 H3 採 8 週配對 Stationary Bootstrap、10,000 次重抽樣與固定 8 
 
 - 權重網格最低波動出現在 BTC {lowest.btc_weight:.1%}，約 {lowest.annualized_volatility:.2%}。P1 的 5.5% 組波動高於 A，P2、P3 較低。原文截止日前後比較是同一歷史樣本的延伸。
 - 5.5% 組的月度再平衡及買進持有波動分別為 {monthly_c.annualized_volatility:.2%} 與 {hold_c.annualized_volatility:.2%}。月度策略含成本和零成本的年化報酬分別為 {net_c.annualized_return:.2%} 與 {free_c.annualized_return:.2%}。
-- E6 尚缺完整、可比較的本地市場共同估值。{int(e6.valuation_dates)} 日中，{int(e6.no_verified_positive_volume)} 日在查詢窗內無已核實的正成交量，另有 {int(e6.earlier_bucket_only)} 日只有較早候選成交。
-- 獨立檢定力模擬仍待確認資料生成方式與效果量。正式回測含 5 個沿用估值的無交易週及首尾 2 個不完整週。樣本內最低變異數權重用於解釋理論分散條件。
+- {e6_note}
+- {power_note}
+- {settings_note}
+- 正式回測含 5 個沿用估值的無交易週及首尾 2 個不完整週。樣本內最低變異數權重用於解釋理論分散條件。
 
 ![配置權重敏感度](figures/10_weight_sensitivity.png)
 

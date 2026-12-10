@@ -88,3 +88,15 @@ preprocessing:
   risk_free_variant: fixed
   risk_free_timing: last_effective_before_week_start
   include_partial_weeks: true
+v10_supplement:
+  settings_scenarios:
+    hac_0: {hac_lags: 0}
+    hac_4: {hac_lags: 4}
+    hac_12: {hac_lags: 12}
+    floating_rate: {rate_column: floating_weekly_return}
+    complete_weeks: {exclude_partial: true}
+  power:
+    simulations: 200
+    bootstrap_draws: 499
+    volatility_decline_grid_pp: [0, 0.25, 0.50, 0.75, 1.00, 1.25]
+    extended_weeks: [520, 1040, 2080]

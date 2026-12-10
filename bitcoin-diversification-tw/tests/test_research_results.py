@@ -37,8 +37,13 @@ def test_research_results_replay(tmp_path, monkeypatch):
     formal = pd.read_csv(ROOT / "results/performance/performance_summary.csv")
     pd.testing.assert_frame_equal(summary[formal.columns], formal)
     experiments = pd.read_csv(left / "tables/experiment_summary.csv").set_index("experiment")
-    assert experiments.loc["E6", "status"] == "pending_matching_valuations"
-    assert experiments.loc["檢定力", "status"] == "pending_simulation_design"
+    if (ROOT / "results/v10_supplement/input_sha256.json").is_file():
+        assert experiments.loc["E6", "status"] == "completed_descriptive"
+        assert experiments.loc["檢定力", "status"] == "completed_simulation"
+        assert experiments.loc["08c", "status"] == "正式完成"
+    else:
+        assert experiments.loc["E6", "status"] == "pending_matching_valuations"
+        assert experiments.loc["檢定力", "status"] == "pending_simulation_design"
     with (ROOT / "results/data_quality/stage_10_consistency.csv").open(
             "w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)

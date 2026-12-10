@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_paired_sources():
     scripts = sorted((ROOT / "scripts").glob("[0-9][0-9]_*.py"))
     notebooks = sorted((ROOT / "notebooks").glob("[0-9][0-9]_*.ipynb"))
-    assert len(scripts) == 11
+    assert len(scripts) == 12
     assert [path.stem for path in scripts] == [path.stem for path in notebooks]
     for script, notebook in zip(scripts, notebooks, strict=True):
         text = jupytext.read(script)

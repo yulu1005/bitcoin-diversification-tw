@@ -1,6 +1,6 @@
 # 比特幣納入台灣股票投資組合之風險分散效益研究
 
-以 0050 為基準，研究 2020–2026 年四組 BTC 固定目標權重的表現。00 為初始化，01 提供市場來源下載與快照重播。02–10 提供對應檔案骨架。
+以 0050 為基準，研究 2020–2026 年四組 BTC 固定目標權重的表現。00–10 涵蓋初始化、資料快照重播、品質驗收、回測、推論與結果彙整。主回測與 H1–H3 已有正式輸出。
 
 ## 執行 00
 
@@ -23,7 +23,11 @@ python -m venv .venv
 ## 研究文件
 
 - [專案結構](docs/project_structure.txt)
-- [V5 核對及未定參數](docs/methodology.md)
+- [方法與執行設定](docs/methodology.md)
+- [V10 研究設計變更與驗證狀態](docs/design_changes.md)
+- [文獻筆記](docs/literature_notes.md)
+- [研究結果與討論](docs/results_discussion.md)
+- [程式產生的正式結果摘要](results/research_results.md)
 - [資料來源與階段 01 開發計畫](docs/stage_01_plan.md)
 - [資料字典](docs/data_dictionary.md)
 - [開發與驗收紀錄](docs/experiment_log.md)
@@ -82,3 +86,14 @@ $env:BITCOIN_PREPROCESS_PREVIEW = '0'
 ```
 
 正式 03 寫入 `data/processed`。共同估值資料保留 BTC/USD 成交時間與估值前匯率報價日。0050 含息指數與未調整原始收盤價分欄保存。
+
+## 執行 V10 補充分析
+
+沿用正式 03、06 的資料以及 01 保存的 MAX 分鐘 K 線。依序執行補充分析與 10 成果整合。
+
+```powershell
+../.venv/Scripts/python.exe scripts/08_v10_supplement.py
+../.venv/Scripts/python.exe scripts/10_generate_results.py
+```
+
+也可在 Jupyter 執行 `notebooks/08_v10_supplement.ipynb` 與 `notebooks/10_generate_results.ipynb`。設定 `BITCOIN_V10_OUTPUT` 可將補充分析寫到獨立目錄供驗收。10 整合讀取預設的 `results/v10_supplement`，先核對補充分析的輸入雜湊。檢定力採 200 次模擬與每次 499 次重抽樣，為耗時最長的步驟。
