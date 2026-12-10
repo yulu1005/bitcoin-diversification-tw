@@ -1,0 +1,4 @@
+# Preserve archived responses and reproducibility input hashes across platforms.
+data/** -text
+results/** -text
+config/settings.yaml -text
