@@ -1,0 +1,12 @@
+{
+  "aligned_daily_prices.csv": "68b73beb291584694e8bf6864499c1a5f1b0dda6151f58f7492407013a419313",
+  "aligned_weekly_prices.csv": "eec5fbdc2cde379aaeff31bead3d49567d4bc3c48970ce8c2edf6417c1bd1248",
+  "weekly_returns.csv": "07d2fa833f0a378202db684fe3185fa3f8fec053c181d0b7adf21e3af8fb881d",
+  "portfolio_weekly_returns.csv": "ee556ea9d7962c952fbee72cf8624dffc915bb26d5e4e4d518c08ae69d61afa1",
+  "valuation_coverage.csv": "c0fda9d5f4157a1043b5af78ebbd55104933e94a30a66dbc755b86796fea99aa",
+  "backtest_summary.json": "843c1ab77574d59136c35661c6d5e8445c8a41b376408620da573be472e6e429",
+  "strategy_A_daily.csv": "e8c6dde862696270375e10e9d017a851ba22ed9923451cf0bb02c64d76cbe1ac",
+  "strategy_B_daily.csv": "51a5e5915ea9e609720b44e73a43b030326bbfdf41e823d435b5ab56aaadd26f",
+  "strategy_C_daily.csv": "62ccb7045662376d26382175cc40ece599827c7b169ccd6345edf4180c735072",
+  "strategy_D_daily.csv": "b12d17f9282ae4c74737896ad99428bf18c4b169c329fdce543dfbce10b4829d"
+}

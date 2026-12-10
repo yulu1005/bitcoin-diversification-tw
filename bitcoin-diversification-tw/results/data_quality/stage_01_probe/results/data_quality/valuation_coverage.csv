@@ -1,0 +1,11 @@
+source,date,status
+btc_usd,2025-06-02,no_positive_volume_bucket
+btc_usd,2025-06-05,no_positive_volume_bucket
+btc_usd,2025-06-10,no_positive_volume_bucket
+btc_usd,2025-06-20,no_positive_volume_bucket
+btc_usd,2025-06-30,no_positive_volume_bucket
+btc_twd,2025-06-02,cutoff_bucket
+btc_twd,2025-06-05,earlier_bucket_candidate
+btc_twd,2025-06-10,earlier_bucket_candidate
+btc_twd,2025-06-20,cutoff_bucket
+btc_twd,2025-06-30,cutoff_bucket

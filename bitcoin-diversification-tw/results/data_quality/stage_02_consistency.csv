@@ -1,0 +1,9 @@
+output,byte_identical
+calendar_validation.csv,True
+data_quality_report.csv,True
+duplicate_records.csv,True
+fx_availability.csv,True
+missing_values.csv,True
+return_flags.csv,True
+split_validation.csv,True
+validation_summary.json,True

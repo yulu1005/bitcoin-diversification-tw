@@ -1,0 +1,22 @@
+{
+  "stage": "02",
+  "status": "passed",
+  "stage_03_ready": true,
+  "blocking_checks": [],
+  "warnings": [
+    "btc_twd.positive_volume_coverage",
+    "returns.review_flags"
+  ],
+  "stock_sessions": 1695,
+  "input_sha256": {
+    "stock/0050_prices.csv": "4210097fba1cd9584fb180bbc4eed06a6b491d520409c5361dfd7e01c2bf9f6d",
+    "stock/0050_adjusted.csv": "1b19406ffe9cf08be1e9ac1201199226e571e8ae83087badae98a224e324008b",
+    "stock/0050_dividends.csv": "26effa0255211665c7697172e94e93513539ba8677fbd2087f776b0b103a1a0a",
+    "stock/0050_splits.csv": "d195cefcfbfab78c30de7acb7b46e0c610b89c9bb535d3598e4d5d51472600a5",
+    "crypto/btc_usd_prices.csv": "bf1ea429d638a072285d864552ca5f0c585c11c8007de7a54fa751a5fa3e8e13",
+    "forex/usd_twd_rates.csv": "c462dcdba973c9fb299707ab05b1c4d1568dca2c80d34770b0df379e987b2653",
+    "risk_free/risk_free_rates.csv": "9ae9446636289ab273f56086b92ddd89a543351545970fb5fe06510d9e73724d",
+    "crypto/btc_twd_prices.csv": "934c590d76a0de84b66b0961d7a889dcd9a89ee9c27096ba218cdc7b06209a59",
+    "download_manifest.csv": "2ba9c422082072d3757587cbddb550626b975eaaa0d01f71d068a355cf587292"
+  }
+}

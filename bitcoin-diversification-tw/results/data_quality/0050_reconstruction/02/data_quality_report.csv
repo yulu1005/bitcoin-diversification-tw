@@ -1,0 +1,67 @@
+source,check,status,count,detail
+stock,schema,passed,0,必要欄位齊備
+stock,observations,passed,0,原始資料 1695 筆
+stock,blank_cells,passed,0,必要欄位缺值
+stock,duplicate_key,passed,0,按日期或分鐘起點識別重複列
+stock,date_format,passed,0,ISO 日期格式與日期合法性
+stock,numeric_values,passed,0,有限數值及正價格／匯率；成交量允許為零
+adjusted,schema,passed,0,必要欄位齊備
+adjusted,observations,passed,0,原始資料 1695 筆
+adjusted,blank_cells,passed,0,必要欄位缺值
+adjusted,duplicate_key,passed,0,按日期或分鐘起點識別重複列
+adjusted,date_format,passed,0,ISO 日期格式與日期合法性
+adjusted,numeric_values,passed,0,有限數值及正價格／匯率；成交量允許為零
+dividend,schema,passed,0,必要欄位齊備
+dividend,observations,passed,0,原始資料 14 筆
+dividend,blank_cells,passed,0,必要欄位缺值
+dividend,duplicate_key,passed,0,按日期或分鐘起點識別重複列
+dividend,date_format,passed,0,ISO 日期格式與日期合法性
+dividend,numeric_values,passed,0,有限數值及正價格／匯率；成交量允許為零
+split,schema,passed,0,必要欄位齊備
+split,observations,passed,0,原始資料 1 筆
+split,blank_cells,passed,0,必要欄位缺值
+split,duplicate_key,passed,0,按日期或分鐘起點識別重複列
+split,date_format,passed,0,ISO 日期格式與日期合法性
+split,numeric_values,passed,0,有限數值及正價格／匯率；成交量允許為零
+btc_usd,schema,passed,0,必要欄位齊備
+btc_usd,observations,passed,0,原始資料 1695 筆
+btc_usd,blank_cells,passed,0,必要欄位缺值
+btc_usd,duplicate_key,passed,0,按日期或分鐘起點識別重複列
+btc_usd,date_format,passed,0,ISO 日期格式與日期合法性
+btc_usd,numeric_values,passed,0,有限數值及正價格／匯率；成交量允許為零
+forex,schema,passed,0,必要欄位齊備
+forex,observations,passed,0,原始資料 1728 筆
+forex,blank_cells,passed,0,必要欄位缺值
+forex,duplicate_key,passed,0,按日期或分鐘起點識別重複列
+forex,date_format,passed,0,ISO 日期格式與日期合法性
+forex,numeric_values,passed,0,有限數值及正價格／匯率；成交量允許為零
+risk_free,schema,passed,0,必要欄位齊備
+risk_free,observations,passed,0,原始資料 8 筆
+risk_free,blank_cells,passed,0,必要欄位缺值
+risk_free,duplicate_key,passed,0,按日期或分鐘起點識別重複列
+risk_free,date_format,passed,0,ISO 日期格式與日期合法性
+risk_free,numeric_values,passed,0,有限數值及正價格／匯率；成交量允許為零
+btc_twd,schema,passed,0,必要欄位齊備
+btc_twd,observations,passed,0,原始資料 25425 筆
+btc_twd,blank_cells,passed,0,必要欄位缺值
+btc_twd,duplicate_key,passed,0,按日期或分鐘起點識別重複列
+btc_twd,date_format,passed,0,ISO 日期格式與日期合法性
+btc_twd,numeric_values,passed,0,有限數值及正價格／匯率；成交量允許為零
+btc_usd,stock_session_coverage,passed,0,對照證交所 0050 原始交易日；缺 0 日、多 0 日
+adjusted,stock_session_coverage,passed,0,對照證交所 0050 原始交易日；缺 0 日、多 0 日
+stock,study_boundaries,passed,0,應涵蓋研究前共同估值基準與研究結束交易日
+stock,ohlc_order,passed,0,檢查日價／分鐘桶高低價範圍
+btc_twd,ohlc_order,passed,0,檢查日價／分鐘桶高低價範圍
+btc_usd,valuation_time,passed,0,逐筆重算 UTC 估值與成交秒差：皆符合
+btc_twd,minute_boundaries,passed,0,檢查共同截止及分鐘桶範圍
+btc_twd,positive_volume_coverage,warning,62,無正成交量分鐘桶的估值日，供補充分析判讀
+forex,available_before_valuation,passed,0,央行當日收盤匯率於 13:30 後更新；研究期各日檢查前一已公布報價
+forex,pre_study_baseline,passed,0,至少一個研究前 0050 交易日有此前匯率
+risk_free,effective_date,passed,0,核對生效日及研究起始適用基準；固定、機動保留，週轉換待確認
+stock,documented_split_suspension,passed,0,依證交所公告，停牌範圍無 0050 成交日
+stock,calendar_reference,passed,0,核對逐月證交所原始回應雜湊；參照 1695 日，差異 0 日
+split,official_ratio,passed,0,證交所公司行動日期與分割比
+adjusted,split_adjustment,passed,0,還原序列的分割日報酬應與分割調整後價格變動一致
+dividend,official_event_dates,passed,0,除息日應有 0050 交易，發放日不得早於除息日
+adjusted,dividend_adjustment,passed,0,除息日前後須有還原價並以證交所股息核對報酬；差異作為資產品質驗收項目
+returns,review_flags,warning,4,原始極端報酬僅標記，分割事件另列原因

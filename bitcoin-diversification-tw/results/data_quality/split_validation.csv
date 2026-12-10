@@ -1,0 +1,2 @@
+pre_date,resume_date,split_factor,pre_close,resume_close,raw_return,split_normalized_return,adjusted_return,status
+2025-06-10,2025-06-18,4,188.65,47.57,-0.747839915186854,0.008640339252584228,0.008640339252583562,passed

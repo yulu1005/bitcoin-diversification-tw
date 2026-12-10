@@ -1,0 +1,14 @@
+{
+  "mode": "formal",
+  "input_quality_summary": "results/data_quality/validation_summary.json",
+  "rows": {
+    "aligned_daily_prices": 1674,
+    "aligned_weekly_prices": 362,
+    "daily_returns": 1674,
+    "weekly_returns": 362,
+    "weekly_risk_free_rates": 362
+  },
+  "carried_weeks": 5,
+  "partial_weeks": 2,
+  "risk_free_variant": "fixed"
+}

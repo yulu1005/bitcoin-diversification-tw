@@ -1,0 +1,7 @@
+output,byte_identical
+input_sha256.json,True
+local_premium_daily.csv,True
+local_premium_summary.csv,True
+power_analysis.csv,True
+settings_h1.csv,True
+settings_inference.csv,True

@@ -1,0 +1,9 @@
+source,status,rows,first_date,last_date,errors,first_error,scope
+stock,collected,16,2025-06-02,2025-06-30,0,,probe
+adjusted,unavailable,0,,,1,FinMind 還原資料需要具相應權限的 FINMIND_TOKEN,probe
+dividend,unavailable,0,,,0,,probe
+split,collected,1,2025-06-18,2025-06-18,0,,probe
+btc_usd,unavailable,0,,,3,<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1082)>,probe
+forex,collected,21,2025-06-02,2025-06-30,0,,probe
+risk_free,unavailable,0,,,3,臺銀頁面缺少可辨識的掛牌日或實施日,probe
+btc_twd,collected,75,2025-06-02,2025-06-30,0,,probe

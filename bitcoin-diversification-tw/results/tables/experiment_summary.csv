@@ -1,0 +1,9 @@
+experiment,status,scope,evidence
+E1,正式完成,資產特性、理論與 H1,asset_analysis/asset_summary.csv;diversification/diversification_condition.csv;statistics/h1_test.csv
+E2,正式完成,回測績效、H2 與 H3,performance/performance_summary.csv;statistics/confidence_intervals.csv
+E3,正式完成,配置權重敏感度,robustness/weight_sensitivity.csv
+E4,正式完成,市場子期間與論文截止日前後,robustness/subperiod_performance.csv;robustness/paper_cutoff_comparison.csv
+E5,正式完成,再平衡與交易成本對照,robustness/rebalancing_comparison.csv;robustness/cost_sensitivity.csv
+E6,completed_descriptive,MAX 估值前一分鐘收盤價與 Kraken 換算價溢價,v10_supplement/local_premium_summary.csv
+檢定力,completed_simulation,H2 週固定權重檢定力模擬,v10_supplement/power_analysis.csv
+08c,正式完成,HAC、利率與不完整週敏感度,v10_supplement/settings_inference.csv

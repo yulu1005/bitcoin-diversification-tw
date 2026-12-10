@@ -1,0 +1,2 @@
+period,weeks,stock_volatility,btc_volatility,pearson,correlation_threshold,threshold_minus_pearson,infinitesimal_reduces,unconstrained_min_weight,long_only_min_weight,effective_lower,effective_upper,effective_upper_inclusive,flat_minimum,minimum_volatility
+full_sample,362,0.22584310842140984,0.6024815596887981,0.2102835143173843,0.37485480640779334,0.16457129209040905,True,0.0627658608698006,0.0627658608698006,0.0,0.1255317217396012,False,False,0.22270971755559443

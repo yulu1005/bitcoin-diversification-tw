@@ -1,0 +1,1 @@
+{"_range": {"values": [{"key": "銀行名稱", "value": ["臺灣銀行"]}, {"key": "利率項目", "value": ["定期存款"]}, {"key": "利率項目代碼", "value": ["30"]}, {"key": "性質", "value": ["機動"]}, {"key": "存期", "value": ["1年"]}, {"key": "額度", "value": ["一般"]}]}, "BeginDate": "2018/01/01", "EndDate": "2026/11/30", "RateSort": null}

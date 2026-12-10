@@ -1,0 +1,9 @@
+{
+  "config/settings.yaml": "8d9344acb18f51d9ae47237c9cef5f796c3bd6025a5a7002ba7a077738594a9c",
+  "data/processed/weekly_returns.csv": "07d2fa833f0a378202db684fe3185fa3f8fec053c181d0b7adf21e3af8fb881d",
+  "results/backtest/portfolio_weekly_returns.csv": "ee556ea9d7962c952fbee72cf8624dffc915bb26d5e4e4d518c08ae69d61afa1",
+  "results/backtest/backtest_summary.json": "843c1ab77574d59136c35661c6d5e8445c8a41b376408620da573be472e6e429",
+  "data/processed/aligned_daily_prices.csv": "68b73beb291584694e8bf6864499c1a5f1b0dda6151f58f7492407013a419313",
+  "data/raw/crypto/btc_twd_prices.csv": "934c590d76a0de84b66b0961d7a889dcd9a89ee9c27096ba218cdc7b06209a59",
+  "results/data_quality/valuation_coverage.csv": "c0fda9d5f4157a1043b5af78ebbd55104933e94a30a66dbc755b86796fea99aa"
+}

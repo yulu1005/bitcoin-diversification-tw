@@ -1,0 +1,17 @@
+hypothesis,strategy,standardized_shift,sample_weeks,status,rejection_fraction
+H2,B,0.0,360,shift_approximation_only,0.05
+H2,B,0.5,360,shift_approximation_only,0.0568
+H2,B,1.0,360,shift_approximation_only,0.1017
+H2,B,2.0,360,shift_approximation_only,0.3567
+H2,C,0.0,360,shift_approximation_only,0.05
+H2,C,0.5,360,shift_approximation_only,0.0559
+H2,C,1.0,360,shift_approximation_only,0.0984
+H2,C,2.0,360,shift_approximation_only,0.3321
+H3,B,0.0,360,shift_approximation_only,0.05
+H3,B,0.5,360,shift_approximation_only,0.0667
+H3,B,1.0,360,shift_approximation_only,0.138
+H3,B,2.0,360,shift_approximation_only,0.4529
+H3,C,0.0,360,shift_approximation_only,0.05
+H3,C,0.5,360,shift_approximation_only,0.0678
+H3,C,1.0,360,shift_approximation_only,0.1421
+H3,C,2.0,360,shift_approximation_only,0.4587

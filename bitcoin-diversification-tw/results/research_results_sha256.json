@@ -1,0 +1,23 @@
+{
+  "asset_analysis/asset_summary.csv": "88eb7f21f32ab0978ef300edd335ce30fd82976af844363c9ee9b2ffef4ecc2d",
+  "asset_analysis/rolling_correlation.csv": "0d0c36aaf0d22807e211e4ce028b356c877e9720e896de3c206a87bf83635e31",
+  "asset_analysis/stress_period_analysis.csv": "9f4b92f478c2b232ee625188703241d449144e2ce781d204910117fea9170d2c",
+  "diversification/diversification_condition.csv": "e225f0c3f1e826ef0525ac1461e92cecba0a9c7bf174e852bb24a53c8d29a281",
+  "performance/drawdown_series.csv": "1551236f09c9f0bd10a7ccbc7e49d157cedf2e5a15551ad6cabb6884b7c0c0a9",
+  "performance/performance_summary.csv": "602cf73f76d04e4a9b676189518fb08a39872c7c3bccd490a5de160de9cec7fc",
+  "performance/risk_comparison.csv": "4b1a38b5de660b110e07535dd44dfb68f30ffdc1f233d414e9bdca76b4d6aaed",
+  "robustness/cost_sensitivity.csv": "edb4e9ee42d3096dbe88fe749b7d9ca4621a35f64d65db6b30f84e8248a304a6",
+  "robustness/data_source_comparison.csv": "beefaf82d4e6a4810badd3c9e75b9ef293bbdabda4ab01ce4364ff522ea7d317",
+  "robustness/paper_cutoff_comparison.csv": "7711997e5619efe26a60e35669e6d645f5bb8d63acfd8f86a043022e91d490cb",
+  "robustness/rebalancing_comparison.csv": "af65f4fbdf520b548ea223aed32b4282b4ff4661274bf892ff55cd184200d0f3",
+  "robustness/subperiod_performance.csv": "54726f526ca44f31c8a0e692bba1802754084953291cc13842ed7b2c78f85b6e",
+  "robustness/weight_sensitivity.csv": "1425270de50ad502ae0bc93dd44ed876df70e958f1750a4245b25826fb54a03b",
+  "statistics/confidence_intervals.csv": "aab7ce44f636242f1a188120e18a1c6412d896bf56d0baf1d2dd1ac5130535d2",
+  "statistics/h1_test.csv": "f4e4e8c918a6ec3d90bb595851d0b3c3cbbf10c213499e7eb159f8ebca1e4629",
+  "statistics/power_analysis.csv": "1f37df38ee46df3e387fee650547e24f5550a1a3c98e4d9fd6c110735f3cb2a7",
+  "v10_supplement/input_sha256.json": "4e3601b6c7ff14d07b87a72d6d02a6c123e174d63a27cc6f2d73066307647607",
+  "v10_supplement/local_premium_summary.csv": "b6f1e3994360c30bb0d1de640f824ac837240dfbc26967db0e6dbb0d1b605971",
+  "v10_supplement/power_analysis.csv": "5deee5a5a3dbc1b9495aae268297041e4a0bbf74a5460f4550ae4a7ccf2a9e8e",
+  "v10_supplement/settings_h1.csv": "019fd3ff50e3757132540ed7f0b7604b4d5790d33ca8692375e3d1f3547d1370",
+  "v10_supplement/settings_inference.csv": "77490ea64ad46730c30321c9c9b36f14da449e28004cd5c2e5886ea4f332204d"
+}

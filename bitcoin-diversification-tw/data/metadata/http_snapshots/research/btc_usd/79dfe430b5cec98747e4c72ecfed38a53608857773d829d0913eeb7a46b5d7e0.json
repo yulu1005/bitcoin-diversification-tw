@@ -1,0 +1,1 @@
+{"url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?end=2019-12-03T05%3A30%3A00%2B00%3A00&granularity=60&start=2019-12-03T05%3A15%3A00%2B00%3A00", "status": "error", "retrieved_at": "2026-12-04T09:59:41.678171+00:00", "sha256": "", "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1082)>"}

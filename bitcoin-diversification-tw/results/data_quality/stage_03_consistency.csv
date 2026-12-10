@@ -1,0 +1,7 @@
+output,byte_identical
+aligned_daily_prices.csv,True
+aligned_weekly_prices.csv,True
+daily_returns.csv,True
+preprocessing_summary.json,True
+weekly_returns.csv,True
+weekly_risk_free_rates.csv,True

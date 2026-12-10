@@ -1,0 +1,13 @@
+output,byte_identical
+backtest_summary.json,True
+btc_weight_drift.png,True
+cumulative_cost.png,True
+daily_nav.png,True
+portfolio_weekly_returns.csv,True
+rebalance_records.csv,True
+rebalance_weights.png,True
+strategy_A_daily.csv,True
+strategy_B_daily.csv,True
+strategy_C_daily.csv,True
+strategy_D_daily.csv,True
+transaction_costs.csv,True

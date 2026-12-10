@@ -1,0 +1,10 @@
+output,byte_identical
+configured_allocations.csv,True
+correlation_threshold.png,True
+diversification_condition.csv,True
+input_sha256.json,True
+minimum_variance_by_period.png,True
+minimum_variance_weight.csv,True
+subperiod_diversification.csv,True
+theoretical_volatility.png,True
+theoretical_weight_curve.csv,True

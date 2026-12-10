@@ -1,0 +1,18 @@
+{
+  "mode": "formal",
+  "entry_date": "2019-12-31",
+  "entry_policy": "baseline_cost_in_first_week",
+  "weekly_rows": 362,
+  "fees": {
+    "stock_commission": 0.001425,
+    "stock_sell_tax": 0.001,
+    "btc_commission": 0.001,
+    "btc_one_way_spread": 0.001,
+    "fx_cost": 0
+  },
+  "input_sha256": {
+    "aligned_daily_prices.csv": "68b73beb291584694e8bf6864499c1a5f1b0dda6151f58f7492407013a419313",
+    "aligned_weekly_prices.csv": "eec5fbdc2cde379aaeff31bead3d49567d4bc3c48970ce8c2edf6417c1bd1248",
+    "preprocessing_summary.json": "59ee4ee478f689186954da9490ff98e5d391ce5c8f580d723d047c2f027b3806"
+  }
+}

@@ -1,0 +1,13 @@
+metric,method,block,primary,estimate,ci_low,ci_high,scenario,weeks,rate_column
+threshold_minus_pearson,stationary,8,True,0.16457129209040905,0.012832217892967906,0.33148171092295853,primary,362,risk_free_return
+unconstrained_minimum_variance_weight,stationary,8,True,0.06276586086980059,0.004367527521337382,0.14127414749974673,primary,362,risk_free_return
+threshold_minus_pearson,stationary,8,True,0.16457129209040905,0.012832217892967906,0.33148171092295853,hac_0,362,risk_free_return
+unconstrained_minimum_variance_weight,stationary,8,True,0.06276586086980059,0.004367527521337382,0.14127414749974673,hac_0,362,risk_free_return
+threshold_minus_pearson,stationary,8,True,0.16457129209040905,0.012832217892967906,0.33148171092295853,hac_4,362,risk_free_return
+unconstrained_minimum_variance_weight,stationary,8,True,0.06276586086980059,0.004367527521337382,0.14127414749974673,hac_4,362,risk_free_return
+threshold_minus_pearson,stationary,8,True,0.16457129209040905,0.012832217892967906,0.33148171092295853,hac_12,362,risk_free_return
+unconstrained_minimum_variance_weight,stationary,8,True,0.06276586086980059,0.004367527521337382,0.14127414749974673,hac_12,362,risk_free_return
+threshold_minus_pearson,stationary,8,True,0.16457129209040905,0.012832217892967906,0.33148171092295853,floating_rate,362,floating_weekly_return
+unconstrained_minimum_variance_weight,stationary,8,True,0.06276586086980059,0.004367527521337382,0.14127414749974673,floating_rate,362,floating_weekly_return
+threshold_minus_pearson,stationary,8,True,0.16139170892799193,0.01096181985862684,0.32846921552877867,complete_weeks,360,risk_free_return
+unconstrained_minimum_variance_weight,stationary,8,True,0.06152942346991007,0.003881148047232293,0.13725994321346155,complete_weeks,360,risk_free_return

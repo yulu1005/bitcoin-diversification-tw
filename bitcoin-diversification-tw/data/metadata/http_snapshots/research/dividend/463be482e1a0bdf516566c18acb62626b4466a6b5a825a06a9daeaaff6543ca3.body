@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <meta name="Asset-Path" content="/rsrc">
+    <title>Dividend List - Taiwan Stock Exchange Corporation｜ETF ETFortune Institutional Investors website</title>
+    <link href="/rsrc/sites/etfortune-institute/css/main.css" rel="stylesheet">
+    
+    <meta name="layout" content="enETFInstLayout"/>
+    <link href="/rsrc/sites/etfortune-institute/css/page.css" rel="stylesheet">
+    <link href="/rsrc/sites/etfortune-institute/css/dividend.css" rel="stylesheet">
+    
+    <style>
+    #body>.page-banner figure {
+        background-image: url(/rsrc/sites/etfortune-institute/img/banner2.jpg);
+    }
+    .figure-title{text-align: right;}
+    .dividend-tabs li.li2 a{z-index: 1;}
+    .dividend-tabs li.li2 a{margin-left: -50px;}
+    @media screen and (max-width: 600px){
+        .dividend-tabs li.li2 a{margin-left: 0;}
+    }
+    .dividend-tabs li.li2.active a{
+        background: #4268A8;
+        color: #fff;
+    }
+    .stock-table tbody tr:hover{cursor: pointer;}
+    </style>
+
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J2HVMN6FVP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-J2HVMN6FVP');
+    </script>
+</head>
+<body class="dividend-list">
+<input type="checkbox" title="Menu status" tabindex="-1" id="hamburger-toggle">
+
+<div id="layout">
+    <header role="heading" aria-level="1">
+        <div class="container">
+            <h1><a href="/en/ETFortune-institute/index" class="logo"><span>Institutional Investors website</span></a></h1>
+        </div>
+        <label for="hamburger-toggle" id="hamburger">
+            <span></span>
+        </label>
+        <nav>
+            <div class="wp">
+                <div class="tool">
+                    <a href="/zh/ETFortune-institute/dividendList" class="lang">中文</a>
+                    <a href="/jp/ETFortune-institute/dividendList" class="lang">日本語</a>
+                    <a href="/zh/ETFortune/index">Back to ETFortune</a>
+                </div>
+                <ul>
+                    <li>
+                        <a class="subtitle">Latest news <i class="font-icon font-icon-menu" style="font-size:0.38rem"></i></a>
+                        <div class="submenu">
+                            <ul>
+                                <li><a href="/en/ETFortune-institute/market">Market Overview by ETF Types</a></li>
+                                <li><a href="/en/ETFortune-institute/split">ETF Certificate Split/Reverse Split Announcement</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="/en/ETFortune-institute/dividendCalendar">Dividend Distribution Information</a></li>
+                    <li><a href="/en/ETFortune-institute/products">ETF Screener</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <div id="body">
+        <div class="page-banner"><figure></figure><div class="figure-title">ETF</div><h2></h2></div>
+        <div class="container">
+            <div class="breadcrumbs">
+    <a href="/en/ETFortune-institute/index" title="Home"><i class="font-icon font-icon-home" style="font-size:0.69rem"></i></a>
+    
+    
+    
+        <span>Dividend Distribution Information</span>
+    
+    
+    
+</div>
+            <main>
+
+                
+<ul class="dividend-tabs">
+    <li class="li1"><a href="/en/ETFortune-institute/dividendCalendar">Calendar</a></li>
+    <li class="li2 active"><a href="#">List</a></li>
+</ul>
+
+<form id="form" action="/en/ETFortune-institute/dividendList" class="search">
+    <div>
+        ETF Code:
+        <select name="stkNo" id="stkNo">
+            <option value=""></option>
+        </select>
+    </div>
+    <div class="date-group format-Y">
+        Date：
+        <select name="startDate" id="Start_Year"></select>
+        to
+        <select name="endDate" id="End_Year"></select>
+    </div>
+    <button type="submit" title="Query"></button>
+</form>
+
+
+<div class="dragscroll">
+    <div class="fix-table">
+        <table id="myTable" class="stock-table">
+            <thead>
+            <tr>
+                <th width="135">ETF Code</th>
+                <th width="215">ETF Name</th>
+                <th width="155">Ex-dividend Date</th>
+                <th width="155">Dividend Payment Date</th>
+                <th width="155">Cash Dividend (NT$/Per beneficiary unit)</th>
+                <th width="135">Year Announced</th>
+            </tr>
+            </thead>
+            <tbody>
+            
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2026/07/21</td>
+                        <td>2026/08/10</td>
+                        <td>0.6</td>
+                        <td>2026</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2026/01/22</td>
+                        <td>2026/02/11</td>
+                        <td>1.0</td>
+                        <td>2026</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2025/07/21</td>
+                        <td>2025/08/08</td>
+                        <td>0.36</td>
+                        <td>2025</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2025/01/17</td>
+                        <td>2025/02/20</td>
+                        <td>2.7</td>
+                        <td>2025</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2024/07/16</td>
+                        <td>2024/08/09</td>
+                        <td>1.0</td>
+                        <td>2024</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2024/01/17</td>
+                        <td>2024/02/21</td>
+                        <td>3.0</td>
+                        <td>2024</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2023/07/18</td>
+                        <td>2023/08/11</td>
+                        <td>1.9</td>
+                        <td>2023</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2023/01/30</td>
+                        <td>2023/03/07</td>
+                        <td>2.6</td>
+                        <td>2023</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2022/07/18</td>
+                        <td>2022/08/19</td>
+                        <td>1.8</td>
+                        <td>2022</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2022/01/21</td>
+                        <td>2022/03/04</td>
+                        <td>3.2</td>
+                        <td>2022</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2021/07/21</td>
+                        <td>2021/08/24</td>
+                        <td>0.35</td>
+                        <td>2021</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2021/01/22</td>
+                        <td>2021/03/09</td>
+                        <td>3.05</td>
+                        <td>2021</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2020/07/21</td>
+                        <td>2020/08/24</td>
+                        <td>0.7</td>
+                        <td>2020</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2020/01/31</td>
+                        <td>2020/03/06</td>
+                        <td>2.9</td>
+                        <td>2020</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2019/07/19</td>
+                        <td>2019/08/22</td>
+                        <td>0.7</td>
+                        <td>2019</td>
+                    </tr>
+                
+                    
+                    <tr onclick="document.location = '/en/ETFortune-institute/etfInfo/0050';">
+                        <td>0050</td>
+                        <td>Yuanta/P-shares Taiwan Top 50 ETF</td>
+                        <td>2019/01/22</td>
+                        <td>2019/03/08</td>
+                        <td>2.3</td>
+                        <td>2019</td>
+                    </tr>
+                
+            
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- popup -->
+<div id="stock-popup" class="pop-overlay">
+    <div class="win">
+        <a class="close" href="#" title="Close">&times;</a>
+        <div class="content">
+            <div></div>
+        </div>
+    </div>
+</div>
+
+
+            </main>
+        </div>
+    </div>
+    <footer>
+        <div class="container">
+            <ul>
+                <li class="logo"><a href="#"></a></li>
+                <li class="info">
+                    <h2>Taiwan Stock Exchange Corporation</h2>
+                    <p>3F, 9F-12F, 15F, No.7, Sec.5, Xinyi Rd., Taipei City 110615, Taiwan (R.O.C.) <br> Tel: 886-2-81013101 <br> ISC: 886-2-27928188</p>
+                </li>
+                <li class="copy">Copyright &copy; <b>2023</b> TWSE. All rights reserved.</li>
+                <li class="social">
+                    <a target="_blank" href="//www.facebook.com/TaiwanStockExchangeCorp/" class="fb"></a>
+                    <a target="_blank" href="//www.youtube.com/channel/UCb_JzqaWz4Dw1OScrDpGxrg" class="yt"></a>
+                    <a target="_blank" href="https://www.twse.com.tw/zh/terms/rss.html" class="rss"></a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+</div>
+<script nomodule src="/rsrc/sites/etfortune-institute/js/ie.js"></script>
+<script src="/rsrc/sites/etfortune-institute/lib/jquery-3.6.3.min.js" type="text/javascript"></script>
+<script src="/rsrc/sites/etfortune-institute/js/main.js" type="text/javascript"></script>
+
+    <script src="/rsrc/sites/etfortune-institute/js/dividend.js" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tablesorter/2.31.3/js/jquery.tablesorter.min.js"></script>
+    <script>
+        $('#body>.page-banner h2').text('Dividend Distribution Information');
+
+        function pageInit() {
+            //ETF 證券下拉選單
+            let oSel = $('#form [name=stkNo]')[0];
+            $.get("/rwd/api/codeEtf",(J)=>{
+                J.forEach(((s,i)=>{
+                    oSel.options[i] = new Option(s, s);
+                }));
+                oSel.prepend(new Option("Select", "", true, true));
+                $('#stkNo option[value="0050"]').attr('selected','selected');
+                $('#Start_Year option[value="2019"]').attr('selected','selected');
+                $('#End_Year option[value="2026"]').attr('selected','selected');
+            });
+        }
+    </script>
+
+
+
+</body>
+</html>

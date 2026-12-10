@@ -1,0 +1,9 @@
+source,status,rows,first_date,last_date,errors,first_error,scope
+stock,partial,1695,2019-12-02,2026-11-30,3,HTTP Error 307: Temporary Redirect,research_range
+adjusted,collected,1695,2019-12-02,2026-11-30,0,,research_range
+dividend,collected,14,2020-01-31,2026-07-21,0,,research_range
+split,collected,1,2025-06-18,2025-06-18,0,,research_range
+btc_usd,collected,1695,2019-12-02,2026-11-30,0,,research_range
+forex,collected,1728,2019-12-02,2026-11-30,0,,research_range
+risk_free,collected,8,2016-07-05,2024-03-25,0,,research_range
+btc_twd,collected,25425,2019-12-02,2026-11-30,0,,research_range

@@ -1,0 +1,16 @@
+output,byte_identical
+cost_sensitivity.csv,True
+cost_sensitivity.png,True
+data_source_comparison.csv,True
+data_source_coverage.png,True
+input_sha256.json,True
+mean_variance_curve.csv,True
+mean_variance_curve.png,True
+paper_cutoff_comparison.csv,True
+rebalancing_comparison.csv,True
+rebalancing_comparison.png,True
+subperiod_performance.csv,True
+subperiod_performance.png,True
+weight_annualized_volatility.png,True
+weight_sensitivity.csv,True
+weight_sharpe_ratio.png,True

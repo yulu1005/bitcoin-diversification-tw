@@ -1,0 +1,15 @@
+profile,output,format,byte_identical
+research,data/metadata/download_manifest.csv,csv,True
+research,data/raw/crypto/btc_twd_prices.csv,csv,True
+research,data/raw/crypto/btc_usd_prices.csv,csv,True
+research,data/raw/forex/usd_twd_rates.csv,csv,True
+research,data/raw/risk_free/risk_free_rates.csv,csv,True
+research,data/raw/stock/0050_adjusted.csv,csv,True
+research,data/raw/stock/0050_dividends.csv,csv,True
+research,data/raw/stock/0050_prices.csv,csv,True
+research,data/raw/stock/0050_splits.csv,csv,True
+research,results/data_quality/source_availability.csv,csv,True
+research,results/data_quality/stock_month_coverage.csv,csv,True
+research,results/data_quality/valuation_coverage.csv,csv,True
+research,results/figures/01_source_chart_data.csv,csv,True
+research,results/figures/01_source_prices.png,png,True

@@ -1,0 +1,2 @@
+stage,python_output,notebook_output,row_count_match,column_match,numeric_values_match,plot_data_match,validation_status,error_message
+00_setup_project,results/data_quality/setup_validation/python/setup_report.csv,results/data_quality/setup_validation/notebook/setup_report.csv,True,True,True,not_applicable,passed,

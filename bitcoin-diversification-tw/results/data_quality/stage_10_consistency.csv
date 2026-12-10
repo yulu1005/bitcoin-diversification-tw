@@ -1,0 +1,12 @@
+output,byte_identical
+figures/10_drawdown.png,True
+figures/10_risk_return.png,True
+figures/10_rolling_correlation.png,True
+figures/10_weight_sensitivity.png,True
+research_results.md,True
+research_results_sha256.json,True
+tables/experiment_summary.csv,True
+tables/final_performance_summary.csv,True
+tables/hypothesis_summary.csv,True
+tables/literature_comparison.csv,True
+tables/research_question_summary.csv,True

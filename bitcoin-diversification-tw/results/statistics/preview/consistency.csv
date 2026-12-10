@@ -1,0 +1,12 @@
+output,byte_identical
+bootstrap_sensitivity.csv,True
+bootstrap_sensitivity.png,True
+bootstrap_statistics.png,True
+confidence_intervals.csv,True
+h1_test.csv,True
+h2_interval.png,True
+h2_test.csv,True
+h3_interval.png,True
+h3_test.csv,True
+input_sha256.json,True
+power_analysis.csv,True
